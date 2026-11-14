@@ -135,7 +135,6 @@
         .qr-content {
             background-color: #ffffff;
             border: 2px solid #e5e7eb;
-            /* 🚀 關鍵修改：將上方圓角設定為 0，下方保留 16px */
             border-radius: 0 0 16px 16px; 
             padding: 20px;
             box-shadow: 0 6px 15px -3px rgba(0, 0, 0, 0.08);
@@ -169,7 +168,7 @@
             border: 2px solid #e5e7eb;
             border-radius: 16px;
             padding: 16px 20px 20px 20px;
-            width: 320px; 
+            width: 260px; 
             max-width: 100%;
             box-shadow: 0 4px 6px rgba(0,0,0,0.02);
             text-align: center;
@@ -205,10 +204,24 @@
             background-color: #d1d5db !important; 
         }
 
-        .image-viewer { display: none; text-align: center; animation: fadeIn 0.2s ease; padding-bottom: 20px; }
+        .image-viewer { display: none; text-align: center; animation: fadeIn 0.2s ease; padding-bottom: 40px; }
+        
+        /* 🚀 圖片預設狀態：受高度限制，游標顯示為放大鏡 */
         .display-img { 
-            max-width: 100%; max-height: calc(100vh - 150px); 
-            width: auto; object-fit: contain; box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+            max-width: 100%; 
+            max-height: calc(100vh - 150px); 
+            width: auto; 
+            object-fit: contain; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+            cursor: zoom-in; 
+            transition: max-height 0.3s ease, width 0.3s ease;
+        }
+        
+        /* 🚀 圖片點擊放大狀態：解除高度限制，游標顯示為縮小鏡 */
+        .display-img.expanded-view {
+            max-height: none !important;
+            width: 100%; /* 電腦版展開時可以撐滿容器，方便用 CMD+ 繼續微調 */
+            cursor: zoom-out;
         }
     </style>
 </head>
@@ -305,7 +318,8 @@
     </div>
 
     <div id="imageViewer" class="image-viewer">
-        <img id="displayImg" class="display-img" src="" alt="顯示圖片">
+        <!-- 🚀 新增 onclick 事件來觸發大小切換 -->
+        <img id="displayImg" class="display-img" src="" alt="顯示圖片" onclick="toggleImageSize()">
     </div>
 
     <script>
@@ -319,6 +333,9 @@
             document.getElementById('imageViewer').style.display = 'none';
             document.querySelectorAll('.img-btn').forEach(btn => btn.classList.remove('active-btn'));
 
+            // 🚀 切換分頁時，確保圖片恢復預設縮小狀態
+            document.getElementById('displayImg').classList.remove('expanded-view');
+
             if (tabId === 'tab-hosp') {
                 showImage('hosp_kmuh.jpg', document.getElementById('btn-default-hosp'));
             } else if (tabId === 'tab-edu') {
@@ -331,6 +348,10 @@
         function showImage(src, buttonElement) {
             const viewer = document.getElementById('imageViewer');
             const img = document.getElementById('displayImg');
+            
+            // 🚀 切換圖片時，確保恢復預設縮小狀態
+            img.classList.remove('expanded-view');
+            
             viewer.style.display = 'block';
             img.src = src;
 
@@ -338,6 +359,12 @@
             if (buttonElement) {
                 buttonElement.classList.add('active-btn');
             }
+        }
+
+        // 🚀 新增：點擊圖片切換「突破限制全尺寸展開」狀態
+        function toggleImageSize() {
+            const img = document.getElementById('displayImg');
+            img.classList.toggle('expanded-view');
         }
 
         function showQR(type, buttonElement) {
