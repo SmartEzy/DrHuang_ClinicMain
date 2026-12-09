@@ -90,6 +90,22 @@
             font-size: 15px;
         }
 
+        /* 門診進度專屬醒目按鈕 */
+        .full-btn {
+            width: 320px;
+            max-width: 100%;
+            padding: 11px 0 !important;
+            font-size: 16px;
+            background-color: #7d9cc5;
+            border-color: #7d9cc5;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(125, 156, 197, 0.35);
+        }
+        .full-btn:hover {
+            background-color: #6b8cb8;
+            border-color: #6b8cb8;
+        }
+
         .svg-icon {
             width: 20px; 
             height: 20px;
@@ -207,7 +223,7 @@
             background-color: #d1d5db !important; 
         }
 
-        /* 🚀 圖片獨立顯示視窗：限定高度並允許內部獨立滑動 */
+        /* 圖片獨立顯示視窗：限定高度並允許內部獨立滑動 */
         .image-viewer { 
             display: none; 
             width: 100%;
@@ -229,7 +245,7 @@
             margin: 0 auto;
         }
         
-        /* 🚀 點擊突破限制：圖片變成 1 倍大，產生內部捲軸供您滑動檢視 */
+        /* 點擊突破限制：圖片變成 1 倍大，產生內部捲軸供您滑動檢視 */
         .display-img.expanded-view {
             max-height: none !important;
             max-width: none !important;
@@ -259,6 +275,10 @@
                     <img id="qrImage" class="qr-image" src="qr_near.png" alt="QR Code">
                 </a>
             </div>
+        </div>
+
+        <div class="paired-group">
+            <a href="https://smartezy.github.io/DrHuang_OPDMonitor/" class="btn-text full-btn">⏱️ 門診進度</a>
         </div>
 
         <div class="paired-group">
@@ -444,6 +464,7 @@
 
             setTimeout(function() {
                 fetch('tools_kmuhclerkmanual.pdf').catch(function(){});
+                fetch('https://smartezy.github.io/DrHuang_OPDMonitor/').catch(function(){});
                 fetch('https://smartezy.github.io/DrHuang_OphCalc/').catch(function(){});
                 fetch('https://smartezy.github.io/DrHuang_CDRatio/').catch(function(){});
 
