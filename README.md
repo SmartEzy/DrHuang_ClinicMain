@@ -25,7 +25,7 @@ Github Desktop：
 * 德昌 / hosp_lin.jpg
 
 工具：
-* 門診進度 / https://smartezy.github.io/DrHuang_OPDMonitor/
+* 門診進度 / https://drhuangopdmonitor.vercel.app/
 * IOP / https://smartezy.github.io/DrHuang_OphCalc/
 * CD Ratio / https://smartezy.github.io/DrHuang_CDRatio/
 
